@@ -1,0 +1,247 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-1: #020617;
+  --bg-2: #000000;
+  --panel: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #f8fafc;
+  --muted: rgba(248, 250, 252, 0.72);
+  --start: #22c55e;
+  --pause: #f59e0b;
+  --reset: #ef4444;
+  --full: #38bdf8;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top, rgba(239, 68, 68, 0.12), transparent 28%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-2) 70%);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.panel {
+  width: min(94vw, 1280px);
+  padding: 24px 28px 32px;
+  border-radius: 28px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.logo-container {
+  margin-bottom: 10px;
+}
+
+.logo {
+  width: min(180px, 40vw);
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+}
+
+.title {
+  margin: 0 0 18px;
+  font-size: clamp(24px, 2.8vw, 40px);
+  letter-spacing: 1px;
+}
+
+.setup-area {
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+body.running-mode .setup-area {
+  display: none;
+}
+
+body.running-mode .logo {
+  width: min(130px, 28vw);
+  margin-bottom: 6px;
+  opacity: 0.95;
+}
+
+body.running-mode .title {
+  display: none;
+}
+
+.setup {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(140px, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.field {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  text-align: left;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--muted);
+  letter-spacing: 0.6px;
+}
+
+.field input {
+  width: 100%;
+  border: none;
+  outline: none;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 24px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--text);
+}
+
+.status {
+  min-height: 36px;
+  margin-bottom: 16px;
+  font-size: clamp(20px, 2vw, 30px);
+  font-weight: 800;
+  color: var(--muted);
+}
+
+.timer {
+  margin: 10px 0 0;
+  font-size: clamp(78px, 18vw, 240px);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer.warning {
+  color: #fbbf24;
+  text-shadow: 0 0 20px rgba(251, 191, 36, 0.28);
+}
+
+.timer.danger {
+  color: #fb7185;
+  text-shadow: 0 0 24px rgba(251, 113, 133, 0.38);
+  animation: pulse 1s infinite;
+}
+
+body.running-mode .timer {
+  margin-top: 8px;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.btn {
+  border: none;
+  border-radius: 18px;
+  padding: 20px 24px;
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:hover {
+  transform: scale(1.02);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-start {
+  background: var(--start);
+  color: #08130c;
+}
+
+.btn-pause {
+  background: var(--pause);
+  color: #1f1300;
+}
+
+.btn-reset {
+  background: var(--reset);
+  color: #1a0707;
+}
+
+.btn-full {
+  background: var(--full);
+  color: #03131c;
+}
+
+.tips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+  text-align: left;
+}
+
+.tip-card {
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.tip-card strong {
+  color: var(--text);
+}
+
+code {
+  color: #ffffff;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.02);
+  }
+}
+
+@media (max-width: 900px) {
+  .setup {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    padding: 20px;
+  }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cronômetro Regressivo</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="panel">
+      <div class="logo-container">
+        <img src="./assets/logo.png" alt="Logo da equipe" class="logo" />
+      </div>
+
+      <h1 class="title">Cronômetro Regressivo</h1>
+
+      <div id="setupArea" class="setup-area">
+        <div class="setup">
+          <div class="field">
+            <label for="minutes">Minutos</label>
+            <input id="minutes" type="number" min="0" max="999" value="1" />
+          </div>
+
+          <div class="field">
+            <label for="seconds">Segundos</label>
+            <input id="seconds" type="number" min="0" max="59" value="0" />
+          </div>
+
+          <div class="field">
+            <label for="delay">Largada</label>
+            <input id="delay" type="number" min="0" max="10" value="3" />
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="startBtn" class="btn btn-start">Iniciar</button>
+          <button id="pauseBtn" class="btn btn-pause">Pausar</button>
+          <button id="resetBtn" class="btn btn-reset">Resetar</button>
+          <button id="fullscreenBtn" class="btn btn-full">Tela cheia</button>
+        </div>
+
+        <div class="tips">
+          <div class="tip-card">
+            <strong>Atalhos:</strong><br />
+            Espaço = iniciar/pausar<br />
+            R = resetar<br />
+            F = tela cheia
+          </div>
+
+          <div class="tip-card">
+            <strong>Áudios:</strong><br />
+            Use <code>fight.mp3</code> para a largada<br />
+            <code>beep.mp3</code> para os 10 segundos finais<br />
+            <code>end.mp3</code> para o encerramento
+          </div>
+        </div>
+      </div>
+
+      <div id="status" class="status">Pronto para iniciar</div>
+      <div id="timer" class="timer">01:00</div>
+    </section>
+  </main>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
