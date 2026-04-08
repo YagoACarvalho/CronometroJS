@@ -5,8 +5,8 @@
 :root {
   --bg-1: #020617;
   --bg-2: #000000;
-  --panel: rgba(255, 255, 255, 0.06);
-  --border: rgba(255, 255, 255, 0.08);
+  --panel: rgba(255, 255, 255, 0.14);
+  --border: rgba(255, 255, 255, 0.15);
   --text: #f8fafc;
   --muted: rgba(248, 250, 252, 0.72);
   --start: #22c55e;
@@ -44,7 +44,7 @@ body {
   border-radius: 28px;
   background: var(--panel);
   border: 1px solid var(--border);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(12px);
   box-shadow: 0 25px 80px rgba(0, 0, 0, 0.45);
   text-align: center;
 }
@@ -54,12 +54,14 @@ body {
 }
 
 .logo {
-  width: min(180px, 40vw);
+  width: min(230px, 48vw);
   height: auto;
   display: block;
   margin: 0 auto;
   object-fit: contain;
-  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+  filter:
+    drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35))
+    drop-shadow(0 0 10px rgba(255, 255, 255, 0.08));
 }
 
 .title {
@@ -77,7 +79,7 @@ body.running-mode .setup-area {
 }
 
 body.running-mode .logo {
-  width: min(130px, 28vw);
+  width: min(170px, 34vw);
   margin-bottom: 6px;
   opacity: 0.95;
 }
@@ -94,8 +96,8 @@ body.running-mode .title {
 }
 
 .field {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 18px;
   padding: 14px;
   text-align: left;
@@ -119,7 +121,7 @@ body.running-mode .title {
   padding: 14px;
   font-size: 24px;
   font-weight: 700;
-  background: rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.1);
   color: var(--text);
 }
 
@@ -198,32 +200,6 @@ body.running-mode .timer {
 .btn-full {
   background: var(--full);
   color: #03131c;
-}
-
-.tips {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 12px;
-  margin-top: 10px;
-  text-align: left;
-}
-
-.tip-card {
-  padding: 14px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.45;
-}
-
-.tip-card strong {
-  color: var(--text);
-}
-
-code {
-  color: #ffffff;
 }
 
 @keyframes pulse {
